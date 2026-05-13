@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+  <body class="text-white">
+    <div
+      id="pog"
+      class="h-screen bg-cover bg-center w-full px-40 py-10 flex flex-col justify-between"
+      style="background-image: url(&quot;image.png&quot;)"
+    >
+      <div class="" id="des"></div>
+      <div class="" id="time"></div>
+    </div>
+    <button
+      onclick="change()"
+      class="bg-white text-black px-5 py-2 rounded w-40"
+    >
+      change
+    </button>
+    <script>
+      let current = 0;
+      const images = ["image.png", "image copy.png"];
+
+      async function na(index) {
+        const res = await fetch("./data.json");
+        const data = await res.json();
+        const des = document.getElementById("des");
+        const time = document.getElementById("time");
+        const pog = document.getElementById("pog");
+
+        des.innerHTML = `<p class = "w-130 text-lg">${data[index].quote}</p>
+        <p class = "pt-3 font-medium text-lg">${data[index].author}</p>
+        `;
+
+        time.innerHTML = `<h4 class = "text-xl">${data[index].greeting}</h4>
+        <h1 class = "text-9xl font-medium">${data[index].time}</h1>
+        <h3 class = "text-3xl font-medium">${data[index].location}</h3>`;
+
+        pog.style.backgroundImage = `url(${images[index]})`;
+      }
+
+      let bg = false;
+
+      function change() {
+        const pog = document.getElementById("pog");
+
+        bg = !bg;
+
+        pog.style.backgroundImage = bg
+          ? "url('image copy.png')"
+          : "url('image.png')";
+      }
+      na(0);
+    </script>
+  </body>
+</html>

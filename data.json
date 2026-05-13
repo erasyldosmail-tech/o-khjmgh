@@ -1,0 +1,18 @@
+[
+  {
+    "quote": "The science of operations, as derived from mathematics more especially, is a science of itself, and has its own abstract truth and value.",
+    "author": "Ada Lovelace",
+    "greeting": "GOOD MORNING, IT’S CURRENTLY",
+    "time": "11:37",
+    "timezone": "BST",
+    "location": "IN LONDON, UK"
+  },
+  {
+    "quote": "The science of operations, as derived from mathematics more especially, is a science of itself, and has its own abstract truth and value.",
+    "author": "Ada Lovelace",
+    "greeting": "GOOD EVENING, IT’S CURRENTLY",
+    "time": "23:14",
+    "timezone": "BST",
+    "location": "IN LONDON, UK"
+  }
+]
